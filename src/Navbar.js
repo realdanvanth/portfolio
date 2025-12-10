@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import FloatingPanel from './FloatingPanel';
+import ProjectsPanel from './ProjectsPanel'; // Import ProjectsPanel
 import './Navbar.css';
 
 const Navbar = () => {
   const [activePanel, setActivePanel] = useState(null);
+  const [showProjectsPanel, setShowProjectsPanel] = useState(false); // State for ProjectsPanel
 
   const openPanel = (panel) => {
     setActivePanel(panel);
@@ -13,25 +15,25 @@ const Navbar = () => {
     setActivePanel(null);
   };
 
+  const closeProjectsPanel = () => {
+    setShowProjectsPanel(false);
+  };
+
   const loremIpsum =
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.';
+    'I’m a self-driven developer who loves building things from scratch — compilers, interpreters, small games and tools. I’m fascinated by programming languages, low-level systems, and efficient, clean code. I enjoy learning new paradigms, experimenting with languages like Rust, Java and Julia, and diving deep into how computers and languages really work. Always curious, always coding, always exploring.';
 
   const panels = {
     about: {
       title: 'About Me',
       content: loremIpsum,
     },
-    project: {
-      title: 'My Project',
-      content: loremIpsum,
-    },
     contact: {
       title: 'Contact',
-      content: 'You can reach me at myemail@example.com.',
+      content: 'You can reach me at realdanvanth@gmail.com.', // Updated contact email
     },
     resume: {
       title: 'Resume',
-      content: loremIpsum,
+      content: 'You can view my resume here: [Resume Link Placeholder](https://example.com/your-resume.pdf)', // Updated resume content
     },
   };
 
@@ -41,22 +43,34 @@ const Navbar = () => {
         <button className="nav-button" onClick={() => openPanel('about')}>
           ABOUT
         </button>
-        <button className="nav-button" onClick={() => openPanel('project')}>
+        <button className="nav-button" onClick={() => setShowProjectsPanel(true)}> {/* Open ProjectsPanel */}
           PROJECT
         </button>
         <button className="nav-button" onClick={() => openPanel('contact')}>
           CONTACT
         </button>
-        <button className="nav-button" onClick={() => openPanel('resume')}>
-          RESUME
-        </button>
-      </nav>
+        <button
+  className="nav-button"
+  onClick={() =>
+    window.open(
+      "https://drive.google.com/file/d/1AcCqFOJsQIsEZYw9K-mII3v5OEkHIwbA/view?usp=drive_link",
+      "_blank"
+    )
+  }
+>
+  RESUME
+</button>
+
+        </nav>
       {activePanel && (
         <FloatingPanel
           title={panels[activePanel].title}
           content={panels[activePanel].content}
           onClose={closePanel}
         />
+      )}
+      {showProjectsPanel && (
+        <ProjectsPanel onClose={closeProjectsPanel} />
       )}
     </div>
   );
