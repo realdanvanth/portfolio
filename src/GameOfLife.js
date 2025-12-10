@@ -23,6 +23,7 @@ const randBright = () => MIN_BRIGHT + Math.random() * (MAX_BRIGHT - MIN_BRIGHT);
 const GameOfLife = () => {
   const canvasRef = useRef(null);
   const gridRef = useRef(null);
+  const overlayGridRef = useRef(null); // for drawing
   const [isMouseDown, setIsMouseDown] = useState(false);
   const runningRef = useRef(true); // keep simulation running by default
 
@@ -38,7 +39,7 @@ const GameOfLife = () => {
   };
 
   // draw grid: use rgba white with alpha = brightness, background painted from palette
-  const draw = (ctx, grid) => {
+  const draw = (ctx, grid, overlayGrid) => {
     if (!grid) return;
     const cols = grid.length;
     const rows = grid[0].length;
@@ -56,6 +57,20 @@ const GameOfLife = () => {
           const alpha = Math.max(0, Math.min(1, b)); // clamp
           ctx.fillStyle = `rgba(${starColor[0]},${starColor[1]},${starColor[2]},${alpha})`;
           ctx.fillRect(c * resolution, r * resolution, resolution, resolution);
+        }
+      }
+    }
+
+    // draw overlay grid for drawing
+    if (overlayGrid) {
+      for (let c = 0; c < cols; c++) {
+        for (let r = 0; r < rows; r++) {
+          const b = overlayGrid[c][r];
+          if (b && b > 0) {
+            const alpha = Math.max(0, Math.min(1, b)); // clamp
+            ctx.fillStyle = `rgba(${starColor[0]},${starColor[1]},${starColor[2]},${alpha})`;
+            ctx.fillRect(c * resolution, r * resolution, resolution, resolution);
+          }
         }
       }
     }
@@ -108,13 +123,11 @@ const GameOfLife = () => {
     return next;
   };
 
-  // set a cell to alive with a random brightness
-  const drawCell = (clientX, clientY) => {
+  // draw on the overlay grid
+  const drawOnOverlay = (clientX, clientY) => {
     const canvas = canvasRef.current;
-    const grid = gridRef.current;
+    const grid = overlayGridRef.current;
     if (!canvas || !grid) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
 
     const rect = canvas.getBoundingClientRect();
     const x = clientX - rect.left;
@@ -122,39 +135,79 @@ const GameOfLife = () => {
     const col = Math.floor(x / resolution);
     const row = Math.floor(y / resolution);
 
-    if (!grid[col] || grid[col][row] === undefined) return;
+    if (grid[col] && grid[col][row] !== undefined) {
+      grid[col][row] = randBright();
+    }
+  };
 
-    grid[col][row] = randBright();
-    // draw only this cell for responsiveness
-    const alpha = grid[col][row];
-    const sc = PALETTE.starColor;
-    ctx.fillStyle = `rgba(${sc[0]},${sc[1]},${sc[2]},${alpha})`;
-    ctx.fillRect(col * resolution, row * resolution, resolution, resolution);
+  // merge overlay grid into the main grid
+  const mergeOverlay = () => {
+    const mainGrid = gridRef.current;
+    const overlayGrid = overlayGridRef.current;
+    if (!mainGrid || !overlayGrid) return;
+
+    const cols = mainGrid.length;
+    const rows = mainGrid[0].length;
+
+    for (let c = 0; c < cols; c++) {
+      for (let r = 0; r < rows; r++) {
+        if (overlayGrid[c][r] > 0) {
+          mainGrid[c][r] = overlayGrid[c][r];
+        }
+      }
+    }
+    overlayGridRef.current = null; // clear overlay
   };
 
   // mouse handlers — keep default cursor (do not change)
   const handleMouseDown = (e) => {
     setIsMouseDown(true);
-    drawCell(e.clientX, e.clientY);
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const cols = Math.ceil(canvas.width / resolution);
+    const rows = Math.ceil(canvas.height / resolution);
+    overlayGridRef.current = Array.from({ length: cols }, () =>
+      Array.from({ length: rows }, () => 0)
+    );
+    drawOnOverlay(e.clientX, e.clientY);
   };
-  const handleMouseUp = () => setIsMouseDown(false);
+  const handleMouseUp = () => {
+    if (isMouseDown) {
+      mergeOverlay();
+      setIsMouseDown(false);
+    }
+  };
   const handleMouseMove = (e) => {
     if (!isMouseDown) return;
-    drawCell(e.clientX, e.clientY);
+    drawOnOverlay(e.clientX, e.clientY);
   };
 
   // touch handlers for mobile drawing
   const handleTouchStart = (e) => {
-    setIsMouseDown(true);
     const t = e.touches && e.touches[0];
-    if (t) drawCell(t.clientX, t.clientY);
+    if (t) {
+      setIsMouseDown(true);
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const cols = Math.ceil(canvas.width / resolution);
+      const rows = Math.ceil(canvas.height / resolution);
+      overlayGridRef.current = Array.from({ length: cols }, () =>
+        Array.from({ length: rows }, () => 0)
+      );
+      drawOnOverlay(t.clientX, t.clientY);
+    }
   };
   const handleTouchMove = (e) => {
     if (!isMouseDown) return;
     const t = e.touches && e.touches[0];
-    if (t) drawCell(t.clientX, t.clientY);
+    if (t) drawOnOverlay(t.clientX, t.clientY);
   };
-  const handleTouchEnd = () => setIsMouseDown(false);
+  const handleTouchEnd = () => {
+    if (isMouseDown) {
+      mergeOverlay();
+      setIsMouseDown(false);
+    }
+  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -166,7 +219,7 @@ const GameOfLife = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
       buildGrid(canvas);
-      draw(ctx, gridRef.current);
+      draw(ctx, gridRef.current, overlayGridRef.current);
     };
 
     setSize();
@@ -175,13 +228,18 @@ const GameOfLife = () => {
     const loop = () => {
       if (runningRef.current && gridRef.current) {
         gridRef.current = nextGen(gridRef.current);
-        draw(ctx, gridRef.current);
       }
+      draw(ctx, gridRef.current, overlayGridRef.current);
       rafId = requestAnimationFrame(loop);
     };
     loop();
 
-    const onWindowUp = () => setIsMouseDown(false);
+    const onWindowUp = () => {
+      if (isMouseDown) {
+        mergeOverlay();
+        setIsMouseDown(false);
+      }
+    };
     window.addEventListener("mouseup", onWindowUp);
     window.addEventListener("resize", setSize);
     window.addEventListener("touchend", onWindowUp);
