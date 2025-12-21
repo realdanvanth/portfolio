@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.projects-container {
+  min-height: 100vh;
+  padding: 6rem 2rem 4rem;
+  display: flex;
+  justify-content: center;
+}
+
+.projects-content {
+  max-width: 1200px;
+  width: 100%;
+}
+
+.projects-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.projects-intro {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.85rem;
+  text-align: center;
+  color: #ccc;
+  margin-bottom: 4rem;
+  line-height: 1.8;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.project-card-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.project-card-large {
+  background-color: rgba(0, 0, 0, 0.85);
+  border: 2px solid #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card-large:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+  border-color: #fff;
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.project-card-large h2 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.5rem;
+  color: #fff;
+  margin: 0;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+.project-year {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.project-tagline {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.85rem;
+  color: #aaa;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.project-desc {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.75rem;
+  color: #ccc;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tech-badge {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.65rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #fff;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.project-cta {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.8rem;
+  color: #fff;
+  text-align: right;
+  padding-top: 1rem;
+  border-top: 1px solid #444;
+}
+
+@media (max-width: 768px) {
+  .projects-container {
+    padding: 5rem 1rem 2rem;
+  }
+
+  .projects-title {
+    font-size: 1.8rem;
+  }
+
+  .projects-intro {
+    font-size: 0.75rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .project-card-large h2 {
+    font-size: 1.2rem;
+  }
+
+  .project-tagline {
+    font-size: 0.75rem;
+  }
+
+  .project-desc {
+    font-size: 0.7rem;
+  }
+}

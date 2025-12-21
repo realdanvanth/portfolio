@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.about-container {
+  min-height: 100vh;
+  padding: 6rem 2rem 4rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.about-content {
+  max-width: 900px;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  border: 2px solid #fff;
+  padding: 3rem;
+  border-radius: 10px;
+  color: #fff;
+}
+
+.about-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 3rem;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.about-section {
+  margin-bottom: 2.5rem;
+}
+
+.about-section h2 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: #fff;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+.about-section p {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: #ccc;
+}
+
+.interests-list {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.8rem;
+  line-height: 2;
+  color: #ccc;
+  list-style: none;
+  padding-left: 0;
+}
+
+.interests-list li {
+  padding: 0.5rem 0;
+  border-left: 3px solid #fff;
+  padding-left: 1rem;
+  margin-bottom: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.interests-list li:hover {
+  border-left-color: #fff;
+  padding-left: 1.5rem;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.skill-category {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid #fff;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.skill-category:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.skill-category h3 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.skill-category p {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: #aaa;
+}
+
+@media (max-width: 768px) {
+  .about-container {
+    padding: 5rem 1rem 2rem;
+  }
+
+  .about-content {
+    padding: 2rem;
+  }
+
+  .about-title {
+    font-size: 1.8rem;
+  }
+
+  .about-section h2 {
+    font-size: 1rem;
+  }
+
+  .about-section p {
+    font-size: 0.75rem;
+  }
+
+  .interests-list {
+    font-size: 0.7rem;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-category h3 {
+    font-size: 0.8rem;
+  }
+
+  .skill-category p {
+    font-size: 0.7rem;
+  }
+}

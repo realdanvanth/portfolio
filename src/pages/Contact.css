@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.contact-container {
+  min-height: 100vh;
+  padding: 6rem 2rem 4rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.contact-content {
+  max-width: 900px;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  border: 2px solid #fff;
+  padding: 3rem;
+  border-radius: 10px;
+  color: #fff;
+}
+
+.contact-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.contact-intro {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.9rem;
+  text-align: center;
+  color: #ccc;
+  margin-bottom: 3rem;
+  line-height: 1.8;
+}
+
+.contact-methods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.contact-card {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 2px solid #fff;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.contact-card:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+  transform: translateY(-5px);
+}
+
+.contact-card h2 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  color: #fff;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+.contact-link {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.8rem;
+  color: #fff;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border: 1px solid #fff;
+  background-color: rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  word-break: break-all;
+}
+
+.contact-link:hover {
+  background-color: #fff;
+  color: #000;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.contact-desc {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.7rem;
+  color: #aaa;
+  line-height: 1.6;
+}
+
+.contact-footer {
+  border-top: 2px solid #444;
+  padding-top: 2rem;
+  margin-top: 2rem;
+}
+
+.contact-footer h3 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  color: #fff;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+  text-align: center;
+}
+
+.looking-for-list {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.8rem;
+  line-height: 2;
+  color: #ccc;
+  list-style: none;
+  padding-left: 0;
+}
+
+.looking-for-list li {
+  padding: 0.75rem 0;
+  padding-left: 1.5rem;
+  margin-bottom: 0.5rem;
+  border-left: 3px solid #fff;
+  transition: all 0.3s ease;
+}
+
+.looking-for-list li:hover {
+  padding-left: 2rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-left-color: #fff;
+}
+
+@media (max-width: 768px) {
+  .contact-container {
+    padding: 5rem 1rem 2rem;
+  }
+
+  .contact-content {
+    padding: 2rem;
+  }
+
+  .contact-title {
+    font-size: 1.8rem;
+  }
+
+  .contact-intro {
+    font-size: 0.75rem;
+  }
+
+  .contact-methods {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .contact-card h2 {
+    font-size: 1.1rem;
+  }
+
+  .contact-link {
+    font-size: 0.7rem;
+  }
+
+  .contact-desc {
+    font-size: 0.65rem;
+  }
+
+  .contact-footer h3 {
+    font-size: 1.1rem;
+  }
+
+  .looking-for-list {
+    font-size: 0.7rem;
+  }
+}
